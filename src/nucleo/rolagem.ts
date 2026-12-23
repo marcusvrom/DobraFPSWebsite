@@ -92,7 +92,7 @@ export class Rolagem {
 
   private tecla(e: KeyboardEvent) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    const t = e.target as HTMLElement; if (t.closest('[data-setas]')) return;
+    const t = e.target as HTMLElement; if (t.closest("[data-setas], dialog")) return;
     const passo = { ArrowRight: .5, ArrowLeft: -.5 }[e.key];
     if (passo) { e.preventDefault(); scrollBy({ top: passo * this.vw, behavior: calmo ? 'instant' : 'smooth' }); }
   }

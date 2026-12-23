@@ -53,6 +53,13 @@ body:not(.carregando) #carga { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50%
 .capa-dica { position: absolute; right: var(--margem); bottom: calc(var(--regua) + 2.6rem); display: grid; text-align: center; background: var(--marca); padding: .7rem 1.3rem .8rem; transform: rotate(3deg); font-size: 1.2rem; line-height: 1.15; } .capa-dica b { font: 400 1.55rem/1.15 'Dobra Recorte', Impact, sans-serif; }
 .capa-frase { position: absolute; left: var(--margem); top: 50%; translate: 0 -54%; }
 
+/* ---------- trailer */
+#trilho > #trailer { --pino: 1.1; }
+#trailer .titulo { position: absolute; left: var(--margem); bottom: calc(var(--regua) + 3rem); font-size: 5.2rem; pointer-events: none; }
+#trailer-toca { position: absolute; left: 50%; top: 45%; translate: -50% -50%; display: grid; justify-items: center; gap: .3rem; font: 400 1.75rem/1 'Dobra Recorte', Impact, sans-serif; opacity: var(--t, 0); scale: calc(.4 + var(--t, 0) * .6); transition: rotate .25s cubic-bezier(.3, 1.8, .5, 1); } #trailer-toca[hidden] { display: none; } #trailer-toca:hover { rotate: -4deg; } #trailer-toca svg { width: 12rem; height: 12rem; filter: drop-shadow(0 0 0 var(--papel)) drop-shadow(.35rem .45rem 0 rgb(19 18 38 / .4)); } #trailer-toca svg path:first-child { stroke: var(--papel); stroke-width: 6; stroke-linejoin: round; } #trailer-toca span { background: var(--marca); padding: .65rem 1.1rem .8rem; margin-top: -1.6rem; transform: rotate(-2deg); }
+#cinema { width: 100vw; height: 100vh; max-width: none; max-height: none; border: 0; padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem; background: var(--tinta); place-content: center; justify-items: center; gap: 1.2rem; } #cinema[open] { display: grid; animation: cortina .5s cubic-bezier(.7, 0, .2, 1); } @keyframes cortina { from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); } to { clip-path: polygon(50% -60%, 150% 50%, 50% 160%, -50% 50%); } }
+#cinema-tela { width: min(94vw, calc((100vh - 9rem) * 16 / 9)); aspect-ratio: 16/9; background: #000; outline: .55rem solid var(--papel); } #cinema-tela > * { width: 100%; height: 100%; border: 0; display: block; }
+
 /* ---------- o jogo */
 #trilho > #papel { --largura: 3.35; }
 .nota { position: absolute; left: calc(var(--x) * 100vw); top: calc(var(--y) * 100%); width: min(31rem, 34vw); } .nota .titulo { font-size: 4.3rem; }
@@ -116,6 +123,7 @@ body:not(.carregando) #carga { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50%
   #regua-lista li { display: none; } #regua-lista li:has([aria-current='true']) { display: block; left: 0; }
   .titulo { font-size: 3.7rem; } .titulo.enorme { font-size: 5.6rem; }
   .capa-frase { right: var(--margem); } .capa-dica { bottom: calc(var(--regua) + 2.1rem); right: 50%; translate: 50% 0; width: max-content; }
+  #trailer .titulo { font-size: 4.6rem; bottom: calc(var(--regua) + 5rem); } #trailer-toca { top: 39%; } #trailer-toca svg { width: 9rem; height: 9rem; }
   #trilho > #papel { --largura: 3.1; } .nota { top: auto; bottom: calc(var(--regua) + 2.6rem); width: calc(100vw - 3rem); } .nota .titulo { font-size: 3.7rem; } .nota:nth-of-type(1) { --x: .06 !important; } .nota:nth-of-type(2) { --x: 1.08 !important; } .nota:nth-of-type(3) { --x: 2.08 !important; } .fala { margin-top: 1rem; }
   #trilho > #elenco { --largura: 4; } .pessoa > div { left: var(--margem); width: calc(100vw - 3rem); bottom: calc(var(--regua) + 2.4rem); } .pessoa .titulo { font-size: 4.6rem; } .pessoa .fala { margin-top: .8rem; } .lado { margin-bottom: .5rem; }
   #trilho > #perfis { --largura: 1; --pino: 1; } .perfis-topo { top: 8.5%; width: auto; right: var(--margem); } .perfis-topo .titulo { font-size: 3.4rem; } .perfis-topo .fala { font-size: 1.35rem; margin-top: .7rem; }
@@ -129,4 +137,4 @@ body:not(.carregando) #carga { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50%
 }
 /* ---------- sem WebGL: as mesmas seções, em cor chapada */
 .sem-gl #trilho > section { background: linear-gradient(#0f6f6c, #0b5a5a); } .sem-gl #capa { background: url('/img/capa.webp') center/cover !important; } .sem-gl #arsenal, .sem-gl #modos { background: #d92c6b !important; } .sem-gl #futuro { background: var(--papel) !important; } .sem-gl .regua, .sem-gl .topo { background: none; } .sem-gl .regua { background: var(--tinta); }
-@media (prefers-reduced-motion: reduce) { .troca, .carga-losango i, .ondas i { animation: none !important; } .botao, .carta, .bilhete { transition: none; } #carga { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .troca, #cinema[open], .carga-losango i, .ondas i { animation: none !important; } .botao, .carta, .bilhete { transition: none; } #carga { transition: none; } }

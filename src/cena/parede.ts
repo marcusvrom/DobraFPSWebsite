@@ -8,6 +8,7 @@ export const ESTAMPAS = { raios: 0, zigue: 1, corte: 2, caderno: 3, losangos: 4,
 export interface Faixa { id: string; a: string; b: string; estampa: keyof typeof ESTAMPAS }
 const FAIXAS: Faixa[] = [
   { id: 'capa', a: COR.violeta, b: '#4327b8', estampa: 'zigue' },
+  { id: 'trailer', a: '#2d2670', b: '#16142e', estampa: 'raios' },
   { id: 'papel', a: '#22c2b6', b: '#0f9c97', estampa: 'raios' },
   { id: 'elenco', a: '#1d1b3a', b: '#2a2756', estampa: 'losangos' },
   { id: 'perfis', a: '#0f6f6c', b: '#0b5a5a', estampa: 'corte' },

@@ -7,7 +7,6 @@ import { Folha } from './papel';
 interface Foto { arte: string; video?: string; x: number; y: number; z: number; w: number; n: number; gira: number }
 /** x em larguras de tela a partir do começo da seção; y, z e w em unidades. */
 const LARGA: Foto[] = [
-  { arte: 'cena-recorte', x: -.27, y: .55, z: -2.4, w: 9.4, n: 6, gira: .035 },
   { arte: 'cena-tiro', video: 'primeira-pessoa', x: .72, y: .75, z: -1.4, w: 8.2, n: 4, gira: -.03 },
   { arte: 'cena-patio', x: 1.06, y: -2.35, z: .4, w: 3.9, n: 2, gira: .06 },
   { arte: 'cena-nico-ponte', x: 1.2, y: 2.7, z: -3.6, w: 5.2, n: 4, gira: .04 },
@@ -18,8 +17,8 @@ const LARGA: Foto[] = [
   { arte: 'cena-esquadra', x: 3.17, y: -2.2, z: .5, w: 4, n: 2, gira: .05 },
 ];
 const EMPE: Foto[] = [
-  { ...LARGA[1], x: .55, y: 2.35, w: 5.4, z: -.6 }, { ...LARGA[2], x: 1.02, y: 3.1, w: 3 }, { ...LARGA[4], x: 1.55, y: 2.35, w: 5.4, z: -.6 },
-  { ...LARGA[6], x: 2.04, y: 3.2, w: 3.4 }, { ...LARGA[7], x: 2.55, y: 2.35, w: 5.4, z: -.6 },
+  { ...LARGA[0], x: .55, y: 2.35, w: 5.4, z: -.6 }, { ...LARGA[1], x: 1.02, y: 3.1, w: 3 }, { ...LARGA[3], x: 1.55, y: 2.35, w: 5.4, z: -.6 },
+  { ...LARGA[5], x: 2.04, y: 3.2, w: 3.4 }, { ...LARGA[6], x: 2.55, y: 2.35, w: 5.4, z: -.6 },
 ];
 
 /** Capturas do jogo, vincadas como mapa de bolso. Cada uma se abre quando entra na tela. */
@@ -45,7 +44,7 @@ export class Fotos implements Cena {
   }
   passo(q: Quadro) {
     for (const { f, d, video } of this.itens) {
-      const r = (q.rol.x * q.u + q.w - this.raiz.position.x - f.position.x) / q.w, t = d.x < 0 ? trecho(q.rol.de('capa').p, .6, .9) : trecho(r, -.12, .3);
+      const r = (q.rol.x * q.u + q.w - this.raiz.position.x - f.position.x) / q.w, t = trecho(r, -.12, .3);
       f.abre(calmo ? 1 : elastica(t, .9)); f.rotation.z = d.gira * (1 + (1 - t) * 6); f.rotation.y = q.px * .06; f.position.y = d.y + (calmo ? 0 : Math.sin(q.t * .7 + d.x * 5) * .05);
       if (video) { const toca = r > -.2 && r < 1.35; if (toca && video.paused) video.play().catch(() => {}); else if (!toca && !video.paused) video.pause(); }
     }

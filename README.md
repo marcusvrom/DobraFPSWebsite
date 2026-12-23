@@ -11,8 +11,8 @@ npm run preview  # serve o dist/ final
 
 ## Antes de divulgar
 
-Os links ficam em `src/config.ts`. Enquanto `linkAlpha` estiver vazio, o final mostra só "Alpha fechado, liberando chaves", sem botão de chave.
-Depois de definir o domínio, troque `og:image` em `index.html` pelo endereço completo: as redes sociais não aceitam caminho relativo.
+Os links ficam em `src/config.ts`. O trailer também: vale um arquivo em `public/video/` ou o código de um vídeo do YouTube, que tem preferência. Enquanto `linkAlpha` estiver vazio, o final mostra só "Alpha fechado, liberando chaves", sem botão de chave.
+A imagem das redes sociais aponta para o endereço do GitHub Pages. Com domínio próprio, gere com `SITE=https://seu.dominio/ npm run build`.
 
 ## Onde mexer
 
@@ -53,7 +53,7 @@ tools/      gera public/ a partir do projeto do jogo
 - Primeira tela: página, capa e textura do fundo. O resto chega depois, na ordem da tira.
 - Quatro mapas em 1,2 MB e 13 armas em 0,7 MB (quantização e meshopt).
 - Se o aparelho não acompanha 42 quadros por segundo, a resolução interna cai até 0,8. Sombras ficam desligadas em tela de toque.
-- Vídeos só tocam dentro da tela. Som só baixa depois do clique no botão.
+- O trailer (28 MB) só baixa depois do clique. Os outros vídeos só tocam dentro da tela. Som só baixa depois do clique no botão.
 - `prefers-reduced-motion`: sem inércia, sem voo na abertura, sem balanço. Sem WebGL 2, o conteúdo continua legível em cor chapada.
 
 ## Refazer os arquivos de `public/`
@@ -65,6 +65,7 @@ python tools/01_imagens.py ../DobraFPS ../DobraFPS/Recordings
 python tools/02_armas.py ../DobraFPS
 python tools/03_mapas.py <Simulador>/dados/mapa   # antes, no Simulador: dotnet run -- mapas dump 1 2 3 ; dotnet run -- salao
 node tools/04_empacota.mjs
+python tools/05_trailer.py DOBRA-trailer-16x9-v2.mp4
 ```
 
 Os mapas saem do gerador real do jogo. Para o arquivo ficar leve, o `Obra.cs` copiado pelo Simulador foi alterado em três pontos: sem subdivisão (`grid`), sem chanfro em peças menores que 1,2 m e um terço das folhas das árvores.
@@ -78,4 +79,4 @@ Os mapas saem do gerador real do jogo. Para o arquivo ficar leve, o `Obra.cs` co
 
 ## Créditos
 
-Fontes Dela Gothic One (derivada) e Barlow Condensed, SIL OFL 1.1, licença em `public/fontes/LICENCAS.txt`. Trilha *Vinco Fresco*, do próprio jogo. Efeitos montados sobre gravações CC0. Capturas de partidas com bots.
+Fontes Dela Gothic One (derivada) e Barlow Condensed, SIL OFL 1.1, licença em `public/fontes/LICENCAS.txt`. Trilhas *Vinco Fresco* e *Cola Quente* (trailer), do próprio jogo. Efeitos montados sobre gravações CC0. Capturas de partidas com bots.

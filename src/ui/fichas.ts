@@ -90,5 +90,5 @@ export class Rascunho {
 }
 
 export function chave() {
-  const a = $('#chave-acoes'); for (const [u, t] of [[CONFIG.linkComunidade, 'Entrar na comunidade'], [CONFIG.linkTrailer, 'Ver o trailer'], [CONFIG.linkAlpha, 'Pedir uma chave']] as const) if (u) { const l = Object.assign(document.createElement('a'), { href: u, textContent: t, className: u === CONFIG.linkAlpha ? 'botao' : 'botao claro', target: '_blank', rel: 'noopener' }); a.prepend(l); }
+  const a = $('#chave-acoes'); for (const [u, t] of [[CONFIG.linkComunidade, 'Entrar na comunidade'], [CONFIG.linkAlpha, 'Pedir uma chave']] as const) if (u) { const l = Object.assign(document.createElement('a'), { href: u, textContent: t, className: u === CONFIG.linkAlpha ? 'botao' : 'botao claro', target: '_blank', rel: 'noopener' }); a.prepend(l); }
 }

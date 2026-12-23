@@ -9,7 +9,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="DOBRA, o FPS em que tudo é papel">
   <meta property="og:description" content="FPS tático 5 × 5, movimento rápido, elenco anime. Alpha fechado, liberando chaves.">
-  <meta property="og:image" content="%BASE_URL%social.jpg">
+  <meta property="og:image" content="%SITE%social.jpg">
+  <meta property="og:url" content="%SITE%">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="%BASE_URL%icone.png">
   <link rel="preload" as="font" type="font/woff2" href="%BASE_URL%fontes/dobra-recorte.woff2" crossorigin>
@@ -37,6 +38,11 @@
           <h2 class="titulo enorme">Tudo aqui<br>é papel.</h2>
           <p class="fala">DOBRA é um FPS tático de cinco contra cinco. Você planta um adesivo no lugar da bomba, atira através da parede e corre como se o chão estivesse pegando fogo.</p>
         </div>
+      </section>
+
+      <section id="trailer" data-secao data-nome="Trailer" aria-labelledby="t-trailer">
+        <button type="button" id="trailer-toca" hidden><svg viewBox="-60 -60 120 120" aria-hidden="true"><path d="M0-56 46 0 0 56-46 0Z" fill="#131226"/><path d="M-13-22 24 0-13 22Z" fill="#f2ff3d"/></svg><span>Ver o trailer</span></button>
+        <h2 id="t-trailer" class="titulo">Papel em<br>movimento.</h2>
       </section>
 
       <section id="papel" data-secao data-nome="O jogo" aria-labelledby="t-papel">
@@ -122,6 +128,7 @@
     <div class="regua-corte" aria-hidden="true"><i id="regua-feito"></i><svg id="tesoura" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="8" cy="7" r="5"/><circle cx="8" cy="25" r="5"/></g><path class="lamina a" d="M12 9.5 46 20l-9 1.5L11.500 13z" fill="#fdf3e0"/><path class="lamina b" d="M12 22.500 46 12l-9-1.500L11.500 19z" fill="#cfd3ea"/></svg></div>
     <ul id="regua-lista"></ul>
   </nav>
+  <dialog id="cinema" aria-label="Trailer de DOBRA"><div id="cinema-tela"></div><button type="button" id="cinema-fecha" class="botao">Fechar</button></dialog>
   <noscript><p class="sem-js">Este site precisa de JavaScript para desdobrar.</p></noscript>
   <script type="module" src="/src/main.ts"></script>
 </body>

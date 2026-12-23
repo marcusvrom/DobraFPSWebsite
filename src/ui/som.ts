@@ -20,6 +20,8 @@ export class Som {
   toca(n: Efeito, tom = 1, ganho = 1) {
     const b = this.bufs.get(n); if (!this.ligado || !this.ctx || !b) return; const s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = b; s.playbackRate.value = tom * (.97 + Math.random() * .06); g.gain.value = NIVEL[n] * ganho; s.connect(g).connect(this.ctx.destination); s.start();
   }
+  /** Silencia a trilha enquanto o trailer toca. */
+  pausa(p: boolean) { if (!this.ligado) return; if (p) this.musica?.pause(); else void this.musica?.play().catch(() => {}); }
   /** Bipe curto do adesivo armado. */
   bipe(alto = false) { if (!this.ligado || !this.ctx) return; const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime; o.type = 'square'; o.frequency.value = alto ? 1180 : 880; g.gain.setValueAtTime(.05, t); g.gain.exponentialRampToValueAtTime(.0001, t + .09); o.connect(g).connect(this.ctx.destination); o.start(t); o.stop(t + .1); }
   /** Pulso no tempo da música, 0..1. Zero com o som desligado. */
