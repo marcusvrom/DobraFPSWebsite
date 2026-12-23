@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DOBRA, o FPS em que tudo é papel</title>
+  <meta name="description" content="DOBRA é um FPS tático 5 × 5 com movimento rápido, elenco anime e um mundo inteiro feito de papel. Conheça as armas, os mapas, os perfis e o que vem por aí.">
+  <meta name="theme-color" content="#131226">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DOBRA, o FPS em que tudo é papel">
+  <meta property="og:description" content="FPS tático 5 × 5, movimento rápido, elenco anime. Alpha fechado, liberando chaves.">
+  <meta property="og:image" content="%BASE_URL%social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="%BASE_URL%icone.png">
+  <link rel="preload" as="font" type="font/woff2" href="%BASE_URL%fontes/dobra-recorte.woff2" crossorigin>
+</head>
+<body class="carregando">
+  <a class="pula" href="#chave" data-vai="chave">Pular para o alpha</a>
+  <div id="carga" role="status" aria-live="polite">
+    <div class="carga-losango" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p>Desdobrando <span id="carga-n">0</span>%</p>
+  </div>
+
+  <canvas id="tela" aria-hidden="true"></canvas>
+
+  <header class="topo">
+    <a href="#capa" data-vai="capa" class="topo-logo" aria-label="DOBRA, voltar ao começo"><span class="emblema" aria-hidden="true"></span>DOBRA</a>
+    <button id="som" type="button" aria-pressed="false"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="som-t">Ligar o som</span></button>
+  </header>
+
+  <div class="janela">
+    <main id="trilho">
+      <section id="capa" data-secao data-nome="Capa" aria-labelledby="t-capa">
+        <h1 id="t-capa" class="so-leitor">DOBRA</h1>
+        <p class="capa-dica" id="capa-dica"><b>Role para atravessar</b><span id="capa-como">Roda do mouse, setas ou arraste</span></p>
+        <div class="capa-frase" id="capa-frase">
+          <h2 class="titulo enorme">Tudo aqui<br>é papel.</h2>
+          <p class="fala">DOBRA é um FPS tático de cinco contra cinco. Você planta um adesivo no lugar da bomba, atira através da parede e corre como se o chão estivesse pegando fogo.</p>
+        </div>
+      </section>
+
+      <section id="papel" data-secao data-nome="O jogo" aria-labelledby="t-papel">
+        <h2 id="t-papel" class="so-leitor">O jogo</h2>
+        <article class="nota" style="--x:.07;--y:.2">
+          <h3 class="titulo">Papel fino<br>não segura<br>bala.</h3>
+          <p class="fala">Folha de até 60 cm fura. Madeira de até 30 cm também. O tiro sai mais fraco do outro lado, mas sai. Pedra e metal seguram tudo.</p>
+          <p class="dica" id="dica-tiro">Atire no fundo da página.</p>
+        </article>
+        <article class="nota" style="--x:1.3;--y:.17">
+          <h3 class="titulo">Corra, deslize,<br>chute a parede.</h3>
+          <p class="fala">O slide vira salto, a parede vira impulso, a borda baixa vira escada. Quem acerta o tempo guarda a velocidade. Quem martela a tecla, não.</p>
+        </article>
+        <article class="nota" style="--x:2.36;--y:.17">
+          <h3 class="titulo">Caiu?<br>Virou recorte.</h3>
+          <p class="fala">A reprise mostra o lance por cima do ombro de quem eliminou você. São 10 segundos entre rodadas para respirar, comprar e combinar a próxima no rádio.</p>
+        </article>
+      </section>
+
+      <section id="elenco" data-secao data-nome="Elenco" aria-labelledby="t-elenco">
+        <h2 id="t-elenco" class="so-leitor">Elenco</h2>
+        <div id="elenco-lista"></div>
+      </section>
+
+      <section id="perfis" data-secao data-nome="Perfis" aria-labelledby="t-perfis">
+        <div class="perfis-topo">
+          <h2 id="t-perfis" class="titulo">Dez jeitos<br>de jogar sujo.</h2>
+          <p class="fala">Personagem é aparência. Perfil é função. Escolha qualquer combinação: dois truques, uma carga de cada por rodada.</p>
+        </div>
+        <div id="baralho" role="tablist" aria-label="Perfis" data-setas></div>
+        <div id="perfil-ficha" role="tabpanel" aria-live="polite"></div>
+      </section>
+
+      <section id="arsenal" data-secao data-nome="Arsenal" aria-labelledby="t-arsenal">
+        <h2 id="t-arsenal" class="so-leitor">Arsenal</h2>
+        <div class="pega" id="arsenal-pega" data-pega aria-hidden="true"></div>
+        <div id="arma-ficha" aria-live="polite"></div>
+        <div id="arma-marcas" aria-hidden="true"></div>
+        <div id="arma-lista" role="group" aria-label="Escolher arma"></div>
+      </section>
+
+      <section id="mapas" data-secao data-nome="Mapas" aria-labelledby="t-mapas">
+        <h2 id="t-mapas" class="so-leitor">Mapas</h2>
+        <div class="pega" id="mapas-pega" data-pega aria-hidden="true"></div>
+        <div id="mapa-ficha" aria-live="polite"></div>
+        <div id="mapa-pontos" aria-hidden="true"></div>
+        <div id="mapa-lista" role="group" aria-label="Escolher mapa"></div>
+      </section>
+
+      <section id="modos" data-secao data-nome="Modos" aria-labelledby="t-modos">
+        <div class="modos-a">
+          <h2 id="t-modos" class="titulo">Cole. Segure.<br>Ou arranque.</h2>
+          <p class="fala">Na Colagem, o ataque leva um adesivo até o painel A ou B. Colou, faltam 30 segundos. Experimente os dois lados.</p>
+        </div>
+        <div id="colagem"></div>
+        <ul class="modos-lista">
+          <li class="bilhete" style="--c:#33dbcc;--g:-2.2deg"><b class="conta">5 × 5</b><h3>Colagem</h3><p>Vence quem fizer 13. Troca de lado depois da 12ª rodada. Se der 12 a 12, uma rodada decide.</p><small>Maré Alta, Moinho e Lanternas</small></li>
+          <li class="bilhete" style="--c:#f2ff3d;--g:1.6deg"><b class="conta">2 × 2</b><h3>Colagem em dupla</h3><p>Um painel só, no meio do galpão. Vence quem fizer 4. Cabe no intervalo do almoço.</p><small>Gráfica</small></li>
+          <li class="bilhete" style="--c:#ff8a3d;--g:-1.2deg"><b class="conta">50 ou 100</b><h3>Mata-mata</h3><p>Times, sem economia e sem truques. Caiu, volta em 4,5 segundos com colete cheio.</p><small>Todos os mapas</small></li>
+          <li class="bilhete" style="--c:#b38fff;--g:2deg"><b class="conta">Solo</b><h3>Oficina</h3><p>Alvos, painéis de recuo e um percurso cronometrado. Um pássaro de papel repete o seu melhor tempo.</p><small>Treino e bots em dez níveis</small></li>
+        </ul>
+      </section>
+
+      <section id="futuro" data-secao data-nome="Em rascunho" aria-labelledby="t-futuro">
+        <svg id="futuro-traco" aria-hidden="true" preserveAspectRatio="none"></svg>
+        <div class="futuro-a">
+          <h2 id="t-futuro" class="titulo lapis">Ainda<br>a lápis.</h2>
+          <p class="fala">O que está na mesa de desenho. Nada aqui tem data, e a borracha está sempre por perto.</p>
+        </div>
+        <ol id="futuro-lista"></ol>
+      </section>
+
+      <section id="chave" data-secao data-nome="Alpha" aria-labelledby="t-chave">
+        <div id="chave-texto">
+          <h2 id="t-chave" class="titulo">Alpha fechado,<br>liberando chaves.</h2>
+          <div class="chave-acoes" id="chave-acoes"><button type="button" class="botao claro" data-vai="capa">Voltar ao começo</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="regua" aria-label="Capítulos">
+    <div class="regua-corte" aria-hidden="true"><i id="regua-feito"></i><svg id="tesoura" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="8" cy="7" r="5"/><circle cx="8" cy="25" r="5"/></g><path class="lamina a" d="M12 9.5 46 20l-9 1.5L11.500 13z" fill="#fdf3e0"/><path class="lamina b" d="M12 22.500 46 12l-9-1.500L11.500 19z" fill="#cfd3ea"/></svg></div>
+    <ul id="regua-lista"></ul>
+  </nav>
+  <noscript><p class="sem-js">Este site precisa de JavaScript para desdobrar.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
