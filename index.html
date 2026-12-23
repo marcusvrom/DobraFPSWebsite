@@ -26,6 +26,7 @@
 
   <header class="topo">
     <a href="#capa" data-vai="capa" class="topo-logo" aria-label="DOBRA, voltar ao começo"><span class="emblema" aria-hidden="true"></span>DOBRA</a>
+    <button id="abre-notas" type="button" title="Notas da versão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h14v16H5a2 2 0 0 1-2-2zM17 9h4v9a2 2 0 0 1-4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 8h8M6 12h3.500M6 16h3.500M12 12h2v4h-2z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="notas-v"></span></button>
     <button id="som" type="button" aria-pressed="false"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="som-t">Ligar o som</span></button>
   </header>
 
@@ -95,7 +96,7 @@
       <section id="modos" data-secao data-nome="Modos" aria-labelledby="t-modos">
         <div class="modos-a">
           <h2 id="t-modos" class="titulo">Cole. Segure.<br>Ou arranque.</h2>
-          <p class="fala">Na Colagem, o ataque leva um adesivo até o painel A ou B. Colou, faltam 30 segundos. Experimente os dois lados.</p>
+          <p class="fala">O ataque leva um adesivo até a área A ou B e cola onde achar melhor. Aí faltam 30 segundos, e a defesa precisa subir na cola para arrancar. Experimente os dois lados.</p>
         </div>
         <div id="colagem"></div>
         <ul class="modos-lista">
@@ -174,6 +175,7 @@
         <div id="chave-texto">
           <h2 id="t-chave" class="titulo">Alpha fechado,<br>liberando chaves.</h2>
           <div class="chave-acoes" id="chave-acoes"><button type="button" class="botao claro" data-vai="instalar">Já tenho uma chave</button><button type="button" class="botao claro" data-vai="capa">Voltar ao começo</button></div>
+          <button type="button" id="notas-fim">O que mudou na última versão</button>
         </div>
       </section>
     </main>
@@ -183,6 +185,12 @@
     <div class="regua-corte" aria-hidden="true"><i id="regua-feito"></i><svg id="tesoura" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="8" cy="7" r="5"/><circle cx="8" cy="25" r="5"/></g><path class="lamina a" d="M12 9.5 46 20l-9 1.5L11.500 13z" fill="#fdf3e0"/><path class="lamina b" d="M12 22.500 46 12l-9-1.500L11.500 19z" fill="#cfd3ea"/></svg></div>
     <ul id="regua-lista"></ul>
   </nav>
+  <dialog id="notas" aria-labelledby="t-notas">
+    <div class="jornal">
+      <header class="jornal-topo"><h2 id="t-notas">Notas da versão</h2><button type="button" id="notas-fecha">Fechar</button></header>
+      <div id="notas-lista" tabindex="0" role="region" aria-label="Versões"></div>
+    </div>
+  </dialog>
   <dialog id="cinema" aria-label="Trailer de DOBRA"><div id="cinema-tela"></div><button type="button" id="cinema-fecha" class="botao">Fechar</button></dialog>
   <noscript><p class="sem-js">Este site precisa de JavaScript para desdobrar.</p></noscript>
   <script type="module" src="/src/main.ts"></script>

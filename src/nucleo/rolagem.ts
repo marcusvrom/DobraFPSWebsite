@@ -101,7 +101,7 @@ export class Rolagem {
 
   private ouveArrasto() {
     addEventListener('pointerdown', e => {
-      if (e.button || (e.target as HTMLElement).closest('button,a,input,[data-pega]')) return;
+      if (e.button || (e.target as HTMLElement).closest('button,a,input,dialog,[data-pega]')) return;
       this.inercia = 0; this.arrasto = { id: e.pointerId, x: e.clientX, y: e.clientY, de: this.alvo, andou: false, horizontal: false, v: 0, t: e.timeStamp };
     });
     addEventListener('pointermove', e => {

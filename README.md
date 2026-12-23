@@ -16,6 +16,10 @@ A imagem das redes sociais aponta para o endereço do GitHub Pages. Com domínio
 
 Para o capítulo Instalar ser verdade, a página do jogo no itch.io precisa de duas coisas: chaves geradas com a opção de serem vinculadas a uma conta (é o padrão), e **um só arquivo** marcado para Windows. Com dois, o app pergunta qual baixar em vez de atualizar sozinho. O link direto para mandar junto com a chave é `…/DobraFPSWebsite/#instalar`.
 
+## A cada versão do jogo
+
+Escreva a nota em `src/notas.ts`, no alto da lista, e envie à `main`. Com `rascunho: true` ela fica guardada sem aparecer. O número no topo do site, o painel e o link final se atualizam sozinhos. Links para o Discord: `…/#notas` abre a mais nova, `…/#notas-0.15.0` abre uma específica.
+
 ## Onde mexer
 
 | Quero mudar | Arquivo |

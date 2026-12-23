@@ -20,6 +20,7 @@ import { $, calmo, toque, trava, trecho } from './nucleo/util';
 import { Colagem } from './ui/colagem';
 import { Baralho, chave, detalhes, elenco, FichaArma, FichaLamina, FichaMapa, FichaTraje, Mural, Rascunho } from './ui/fichas';
 import { Instalar } from './ui/instalar';
+import { Notas } from './ui/notas';
 import { Regua } from './ui/regua';
 import { Som } from './ui/som';
 import { trailer } from './ui/trailer';
@@ -34,6 +35,7 @@ let palco: Palco | null = null, parede: Parede, recortes: Recortes, adesivo: Ade
 let telao: Telao | null = null; trailer(a => { som.pausa(a); if (telao) telao.ocupado = a; }); const btTrailer = document.querySelector<HTMLElement>('#trailer-toca');
 const baralho = new Baralho(rol, som), fArma = new FichaArma(rol, som), fMapa = new FichaMapa(rol, som), rascunho = new Rascunho(rol);
 const fTraje = new FichaTraje(rol, som, j => trajes?.troca(j)), fLamina = new FichaLamina(rol, som, () => laminas), mural = new Mural(rol, som), instalar = new Instalar(rol, som);
+const notas = new Notas(som, () => { const em = document.body.dataset.em; try { history.replaceState(null, '', em && em !== 'capa' ? `#${em}` : location.pathname + location.search); } catch { /* moldura sem histórico */ } });
 
 /** Tela (px) para o mundo, num plano z. */
 const noMundo = (x: number, y: number, z: number) => { const q = palco!.q, k = (18.66 - z) / 18.66; return { x: rol.x * q.u + q.w / 2 + (x - rol.vw / 2) * q.u * k, y: (rol.vh / 2 - y) * q.u * k }; };
@@ -86,7 +88,7 @@ async function comeca() {
     })();
   } else { document.body.classList.add('sem-gl'); arruma(); }
   document.body.classList.remove('carregando');
-  if (rol.secoes.some(s => s.id === ancora)) rol.salta(ancora);
+  if (rol.secoes.some(s => s.id === ancora)) rol.salta(ancora); else notas.doEndereco(ancora);
   let espera = 0; addEventListener('resize', () => { clearTimeout(espera); espera = window.setTimeout(arruma, 120); });
   if (new URLSearchParams(location.search).has('teste')) Object.assign(window, { __dobra: { rol, passo, vai: (id: string, p = 0) => { rol.vai(id, p, true); }, get palco() { return palco; } } });
   else requestAnimationFrame(t => { antes = t; quadro(t); });
