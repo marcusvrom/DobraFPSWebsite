@@ -62,7 +62,7 @@ export class Rolagem {
 
   /** Posição de rolagem em que a seção encosta na esquerda, com deslocamento opcional dentro do pino. */
   posDe(id: string, p = 0) { const c = this.secoes.find(s => s.id === id); return c ? Math.min(this.total, c.pinoEm + c.pino * p) : 0; }
-  vai(id: string, p = 0, seco = false) { this.inercia = 0; scrollTo({ top: this.posDe(id, p), behavior: seco || calmo ? 'instant' : 'smooth' }); }
+  vai(id: string, p = id === 'chave' ? 1 : 0, seco = false) { this.inercia = 0; scrollTo({ top: this.posDe(id, p), behavior: seco || calmo ? 'instant' : 'smooth' }); }
   de(id: string) { return this.secoes.find(s => s.id === id)!; }
 
   passo(dt: number) {

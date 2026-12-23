@@ -11,7 +11,7 @@ npm run preview  # serve o dist/ final
 
 ## Antes de divulgar
 
-Os links ficam em `src/config.ts`. O trailer também: vale um arquivo em `public/video/` ou o código de um vídeo do YouTube, que tem preferência. Enquanto `linkAlpha` estiver vazio, o final mostra só "Alpha fechado, liberando chaves", sem botão de chave.
+Os links ficam em `src/config.ts`. O trailer também: vale um arquivo em `public/video/` ou o código de um vídeo do YouTube, que tem preferência. Enquanto `alpha.link` estiver vazio, o final mostra só "Alpha fechado, liberando chaves". Com o convite do Discord ali, aparecem o botão no topo e o passo a passo no final. Quando a leva encher, use `alpha.aviso`.
 A imagem das redes sociais aponta para o endereço do GitHub Pages. Com domínio próprio, gere com `SITE=https://seu.dominio/ npm run build`.
 
 ## Onde mexer
@@ -74,7 +74,7 @@ Os mapas saem do gerador real do jogo. Para o arquivo ficar leve, o `Obra.cs` co
 
 `dist/` é estático e usa caminhos relativos: serve em qualquer pasta.
 
-- **GitHub Pages:** ative em *Settings > Pages > GitHub Actions* e rode o fluxo `site` marcando *Publicar*. Um push comum só compila.
+- **GitHub Pages (em uso):** todo envio à `main` compila e publica em https://marcusvrom.github.io/DobraFPSWebsite/. Se a compilação falhar, a versão anterior continua no ar. Pull request só compila.
 - **S3 + CloudFront:** `dist/assets/*` pode ter cache de um ano (nome com hash). `index.html` precisa de `no-cache`. Os arquivos de `img/`, `modelos/`, `video/` e `som/` não têm hash: use um dia, ou invalide ao trocar. Mantenha o bucket privado com OAC.
 
 ## Créditos

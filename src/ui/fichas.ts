@@ -90,5 +90,10 @@ export class Rascunho {
 }
 
 export function chave() {
-  const a = $('#chave-acoes'); for (const [u, t] of [[CONFIG.linkComunidade, 'Entrar na comunidade'], [CONFIG.linkAlpha, 'Pedir uma chave']] as const) if (u) { const l = Object.assign(document.createElement('a'), { href: u, textContent: t, className: u === CONFIG.linkAlpha ? 'botao' : 'botao claro', target: '_blank', rel: 'noopener' }); a.prepend(l); }
+  const { link, aviso } = CONFIG.alpha; if (!link) return;
+  const passos = [['Entre no Discord', 'O servidor é aberto. Dá para conversar e achar time antes de ter a chave.'], ['Faça o pedido', 'Cinco perguntas rápidas: seu PC, seus horários e com quem você joga.'], ['Receba a chave', 'Ela chega por lá e libera o jogo no itch.io.']];
+  const ol = document.createElement('ol'); ol.id = 'chave-passos'; ol.innerHTML = passos.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join(''); $('#chave-acoes').before(ol);
+  if (aviso) ol.before(Object.assign(document.createElement('p'), { className: 'dica', textContent: aviso }));
+  $('#chave-acoes').append(Object.assign(document.createElement('a'), { href: link, textContent: 'Pedir uma chave', className: 'botao', target: '_blank', rel: 'noopener' }));
+  $('#som').before(Object.assign(document.createElement('a'), { href: '#chave', id: 'topo-chave', textContent: 'Pedir uma chave' })); $('#topo-chave').dataset.vai = 'chave'; document.body.classList.add('com-chave');
 }

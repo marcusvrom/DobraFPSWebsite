@@ -1,8 +1,10 @@
 /** Único lugar para mudar links e versão. Botão sem endereço não aparece. */
 export const CONFIG = {
-  /** Página onde a pessoa pede ou ativa a chave. Vazio: o final mostra só o aviso do alpha. */
-  linkAlpha: '',
-  linkComunidade: '',
+  /**
+   * Pedido de chave. link: convite do Discord que não expira. Vazio: some o botão do topo e o passo a passo do final.
+   * aviso: frase curta acima dos passos, para quando a leva encher. Ex.: 'Leva cheia. Os próximos pedidos entram na espera.'
+   */
+  alpha: { link: '', aviso: '' },
   /**
    * Trailer. Preencha um dos dois; o do YouTube tem preferência.
    *   youtube: só o código, o que vem depois de watch?v=
@@ -10,7 +12,7 @@ export const CONFIG = {
    * Vazio: a seção continua no ar com as capturas em silêncio, sem botão de tocar.
    */
   trailer: { youtube: '', arquivo: 'video/trailer.mp4' },
-} as { linkAlpha: string; linkComunidade: string; trailer: { youtube: string; arquivo: string } };
+} as { alpha: { link: string; aviso: string }; trailer: { youtube: string; arquivo: string } };
 
 /** Caminho de um arquivo de public/, válido também quando o site mora numa subpasta. */
 export const arq = (p: string) => new URL(`${import.meta.env.BASE_URL}${p}`, document.baseURI).href;

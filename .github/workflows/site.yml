@@ -1,11 +1,12 @@
 name: site
+# Todo envio à main compila e publica. Pull request só compila.
 on:
   push: { branches: [main] }
   pull_request:
   workflow_dispatch:
-    inputs:
-      publicar: { description: Publicar no GitHub Pages, type: boolean, default: false }
 permissions: { contents: read }
+# Dois envios seguidos: o segundo espera o primeiro terminar de publicar, sem cortar no meio.
+concurrency: { group: 'site-${{ github.ref }}', cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,12 +16,11 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
-      - if: github.event_name == 'workflow_dispatch' && inputs.publicar
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with: { path: dist }
-  # Só publica quando alguém pede, em Actions > site > Run workflow.
   pages:
-    if: github.event_name == 'workflow_dispatch' && inputs.publicar
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }
