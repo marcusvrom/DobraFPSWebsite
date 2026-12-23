@@ -14,12 +14,15 @@ npm run preview  # serve o dist/ final
 Os links ficam em `src/config.ts`. O trailer também: vale um arquivo em `public/video/` ou o código de um vídeo do YouTube, que tem preferência. Enquanto `alpha.link` estiver vazio, o final mostra só "Alpha fechado, liberando chaves". A seção do Discord diz que o servidor está em montagem. Com o convite ali, aparecem "Entrar no servidor", o botão no topo e o passo a passo no final. Quando a leva encher, use `alpha.aviso`.
 A imagem das redes sociais aponta para o endereço do GitHub Pages. Com domínio próprio, gere com `SITE=https://seu.dominio/ npm run build`.
 
+Para o capítulo Instalar ser verdade, a página do jogo no itch.io precisa de duas coisas: chaves geradas com a opção de serem vinculadas a uma conta (é o padrão), e **um só arquivo** marcado para Windows. Com dois, o app pergunta qual baixar em vez de atualizar sozinho. O link direto para mandar junto com a chave é `…/DobraFPSWebsite/#instalar`.
+
 ## Onde mexer
 
 | Quero mudar | Arquivo |
 |---|---|
 | Números das armas, perfis, mapas, planos | `src/dados.ts` |
 | Trajes, lâminas, cores, acessórios, canais do Discord | `src/dados.ts` |
+| Passos da instalação pelo app do itch.io | `INSTALAR` em `src/dados.ts`; os desenhos ficam em `src/ui/instalar.ts` |
 | Textos das seções | `index.html` |
 | Links | `src/config.ts` |
 | Cores e estampas de cada capítulo | `FAIXAS` em `src/cena/parede.ts` |

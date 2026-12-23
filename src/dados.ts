@@ -143,3 +143,15 @@ export const CANAIS: { nome: string; para: string; notas: { quem: number; cara: 
   { nome: 'clipes', para: 'O lance que você precisa mostrar para alguém.', notas: [{ quem: 3, cara: 2, texto: 'Vale clipe em que eu caio?' }, { quem: 1, cara: 2, texto: 'Esses são os melhores.' }, { quem: 2, cara: 2, texto: 'Já mandei três.' }] },
   { nome: 'ateliê', para: 'Suas combinações de traje, cabelo e lâmina.', notas: [{ quem: 2, cara: 2, texto: 'Orelha de gato combina com tudo.' }, { quem: 0, cara: 0, texto: 'Combina.' }, { quem: 1, cara: 3, texto: 'Vocês me convenceram a usar chifres.' }] },
 ];
+
+/* ------------------------------------------------------------------ instalação pelo app do itch
+ * Rótulos entre aspas conferidos no código do app (itchio/itch 26.22, locales/pt_BR.json).
+ * Se mudar o canal ou o número de arquivos na página do jogo, reveja o passo 5: a atualização só é automática com um arquivo para Windows. */
+export interface Passo { nome: string; texto: string; nota: string; link?: [string, string] }
+export const INSTALAR: Passo[] = [
+  { nome: 'Vincule a chave à sua conta', texto: 'A chave é um link. Abra no navegador, entre na sua conta do itch.io (criar é grátis) e clique no botão que vincula o jogo a ela. O site está em inglês: procure por <i lang="en">claim</i>.', nota: 'Não poste o link. A chave fica com a primeira conta que vincular.', link: ['Criar conta no itch.io', 'https://itch.io/register'] },
+  { nome: 'Instale o app do itch.io', texto: 'Baixe o app no site oficial e abra o instalador com dois cliques. DOBRA roda em Windows de 64 bits.', nota: 'O instalador verdadeiro é assinado por <i lang="en">itch corp.</i>', link: ['Baixar o app', 'https://itch.io/app'] },
+  { nome: 'Entre com a mesma conta', texto: 'Abra o app e faça login com a conta que recebeu a chave. É por ela que o app sabe que o jogo é seu.', nota: 'Entrou com outra? O DOBRA não vai aparecer.' },
+  { nome: 'Instale o DOBRA', texto: 'No menu do app, abra <b>Biblioteca</b> e procure o jogo em <b>Itens possuídos</b>. Clique em <b>Instalar</b> e escolha a pasta.', nota: 'Não apareceu? Volte ao link da chave e confira se ela ficou vinculada.' },
+  { nome: 'Jogue. O resto se atualiza', texto: 'Clique em <b>Iniciar</b>. O app procura versão nova quando abre e a cada meia hora, e instala sozinho. Se o jogo avisar que saiu versão nova, feche e deixe o app trabalhar.', nota: 'Com pressa? Clique no jogo com o botão direito e escolha <b>Verificar atualizações</b>.' },
+];

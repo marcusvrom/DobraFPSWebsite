@@ -93,7 +93,7 @@ export class Rascunho {
 
 export function chave() {
   const { link, aviso } = CONFIG.alpha; if (!link) return;
-  const passos = [['Entre no Discord', 'O servidor é aberto. Dá para conversar e achar time antes de ter a chave.'], ['Faça o pedido', 'Cinco perguntas rápidas: seu PC, seus horários e com quem você joga.'], ['Receba a chave', 'Ela chega por lá e libera o jogo no itch.io.']];
+  const passos = [['Entre no Discord', 'O servidor é aberto. Dá para conversar e achar time antes de ter a chave.'], ['Faça o pedido', 'Cinco perguntas rápidas: seu PC, seus horários e com quem você joga.'], ['Receba a chave', 'Ela chega por lá. O capítulo Instalar mostra o que fazer com ela.']];
   const ol = document.createElement('ol'); ol.id = 'chave-passos'; ol.innerHTML = passos.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join(''); $('#chave-acoes').before(ol);
   if (aviso) ol.before(Object.assign(document.createElement('p'), { className: 'dica', textContent: aviso }));
   $('#chave-acoes').append(Object.assign(document.createElement('a'), { href: link, textContent: 'Pedir uma chave', className: 'botao', target: '_blank', rel: 'noopener' }));

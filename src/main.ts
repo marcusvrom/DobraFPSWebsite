@@ -13,12 +13,13 @@ import { Beirada, Recortes } from './cena/recortes';
 import { Telao } from './cena/telao';
 import { Trajes } from './cena/trajes';
 import { arq } from './config';
-import { ARMAS, CANAIS, LAMINAS, MAPAS, TRAJES } from './dados';
+import { ARMAS, CANAIS, INSTALAR, LAMINAS, MAPAS, TRAJES } from './dados';
 import { cargas, Palco, textura, type Cena } from './nucleo/palco';
 import { Rolagem } from './nucleo/rolagem';
 import { $, calmo, toque, trava, trecho } from './nucleo/util';
 import { Colagem } from './ui/colagem';
 import { Baralho, chave, detalhes, elenco, FichaArma, FichaLamina, FichaMapa, FichaTraje, Mural, Rascunho } from './ui/fichas';
+import { Instalar } from './ui/instalar';
 import { Regua } from './ui/regua';
 import { Som } from './ui/som';
 import { trailer } from './ui/trailer';
@@ -32,7 +33,7 @@ const rol = new Rolagem($('#trilho'), medida), som = new Som(), regua = new Regu
 let palco: Palco | null = null, parede: Parede, recortes: Recortes, adesivo: Adesivo, arsenal: Arsenal | null = null, mapas: Mapas | null = null, trajes: Trajes | null = null, laminas: Laminas | null = null, abertura: Abertura;
 let telao: Telao | null = null; trailer(a => { som.pausa(a); if (telao) telao.ocupado = a; }); const btTrailer = document.querySelector<HTMLElement>('#trailer-toca');
 const baralho = new Baralho(rol, som), fArma = new FichaArma(rol, som), fMapa = new FichaMapa(rol, som), rascunho = new Rascunho(rol);
-const fTraje = new FichaTraje(rol, som, j => trajes?.troca(j)), fLamina = new FichaLamina(rol, som, () => laminas), mural = new Mural(rol, som);
+const fTraje = new FichaTraje(rol, som, j => trajes?.troca(j)), fLamina = new FichaLamina(rol, som, () => laminas), mural = new Mural(rol, som), instalar = new Instalar(rol, som);
 
 /** Tela (px) para o mundo, num plano z. */
 const noMundo = (x: number, y: number, z: number) => { const q = palco!.q, k = (18.66 - z) / 18.66; return { x: rol.x * q.u + q.w / 2 + (x - rol.vw / 2) * q.u * k, y: (rol.vh / 2 - y) * q.u * k }; };
@@ -61,7 +62,7 @@ function passo(dt: number) {
   palco?.quadro(dt);
   fArma.passo(arsenal ? arsenal.indice : trava(Math.floor(s.p * ARMAS.length), 0, ARMAS.length - 1), arsenal?.raiz.visible ? arsenal.marcas : []);
   const passoDe = (id: string, n: number) => trava(Math.floor(rol.de(id).p * n), 0, n - 1);
-  fTraje.passo(trajes ? trajes.indice : passoDe('trajes', TRAJES.length), trajes?.raiz.visible ? trajes : null); fLamina.passo(passoDe('laminas', LAMINAS.length)); mural.passo(passoDe('discord', CANAIS.length));
+  fTraje.passo(trajes ? trajes.indice : passoDe('trajes', TRAJES.length), trajes?.raiz.visible ? trajes : null); fLamina.passo(passoDe('laminas', LAMINAS.length)); mural.passo(passoDe('discord', CANAIS.length)); instalar.passo(passoDe('instalar', INSTALAR.length));
   const m = rol.de('mapas'); fMapa.passo(mapas ? mapas.indice : trava(Math.floor(m.p * MAPAS.length), 0, MAPAS.length - 1), mapas?.raiz.visible ? mapas.pontos : []);
 }
 
