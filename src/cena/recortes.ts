@@ -51,7 +51,7 @@ export class Recortes implements Cena {
 export class Beirada implements Cena {
   raiz = new THREE.Group(); private f: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>[] = [];
   constructor() {
-    for (const [z, alto, c, semente] of [[1.2, 1.15, '#2a2560', 3], [2.6, .92, COR.tinta, 11]] as const) {
+    for (const [z, alto, c, semente] of [[1.2, 1.24, '#2a2560', 3], [2.6, 1.09, COR.tinta, 11]] as const) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 3), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { uC: { value: cor(c) }, uS: { value: semente } },
         vertexShader: 'varying vec3 vP; varying float vY; void main(){ vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; vY=position.y; gl_Position=projectionMatrix*viewMatrix*w; }',
         fragmentShader: `varying vec3 vP; varying float vY; uniform vec3 uC; uniform float uS; ${TINTA}

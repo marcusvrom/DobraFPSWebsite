@@ -1,5 +1,5 @@
-// Compacta /tmp/armas.glb e /tmp/<mapa>.raw em public/modelos (quantização + meshopt).
-import { readFileSync, statSync } from 'node:fs';
+// Compacta /tmp/armas.glb, /tmp/lamina-*.raw e /tmp/<mapa>.raw em public/modelos (quantização + meshopt).
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { Document, NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, meshopt, prune, weld } from '@gltf-transform/functions';
@@ -13,6 +13,24 @@ const grava = async (doc, nome) => {
   console.log(nome, Math.round(statSync(f).size / 1024), 'KB');
 };
 
+// Lâminas do corpo a corpo: 11 números por canto (06_cosmeticos.py).
+{
+  const doc = new Document(), buf = doc.createBuffer(), cena = doc.createScene();
+  for (const arq of readdirSync('/tmp').filter(a => /^lamina-.*\.raw$/.test(a))) {
+    const b = readFileSync(`/tmp/${arq}`), v = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), n = v.length / 11, nome = arq.slice(7, -4);
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), cor = new Uint8Array(n * 4), tinta = new Uint8Array(n * 4);
+    for (let i = 0; i < n; i++) {
+      const k = i * 11; pos.set(v.subarray(k, k + 3), i * 3); nor.set(v.subarray(k + 8, k + 11), i * 3);
+      for (let c = 0; c < 3; c++) cor[i * 4 + c] = Math.round(255 * Math.min(1, Math.max(0, v[k + 3 + c]))); cor[i * 4 + 3] = 255; tinta[i * 4] = 255 * v[k + 6]; tinta[i * 4 + 1] = 255 * v[k + 7];
+    }
+    const A = (tipo, arr, norm = false) => doc.createAccessor().setType(tipo).setArray(arr).setNormalized(norm).setBuffer(buf);
+    const prim = doc.createPrimitive().setAttribute('POSITION', A('VEC3', pos)).setAttribute('NORMAL', A('VEC3', nor)).setAttribute('COLOR_0', A('VEC4', cor, true)).setAttribute('_TINTA', A('VEC4', tinta));
+    cena.addChild(doc.createNode(nome).setMesh(doc.createMesh(nome).addPrimitive(prim)));
+  }
+  if (cena.listChildren().length) { await doc.transform(weld(), meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 14 })); await grava(doc, 'laminas'); }
+}
+
+if (!existsSync('/tmp/armas.glb')) process.exit(0);
 const armas = await io.read('/tmp/armas.glb');
 // A paleta vai como imagem à parte (01_imagens.py): textura embutida vira blob:, que uma CSP restrita bloqueia.
 for (const t of armas.getRoot().listTextures()) t.dispose();

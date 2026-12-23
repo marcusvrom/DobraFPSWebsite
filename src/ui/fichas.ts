@@ -1,5 +1,7 @@
 import { arq, CONFIG } from '../config';
-import { ARMAS, CLASSES, corrida, ELENCO, FUNCOES, FUTURO, MAPAS, PERFIS, type Arma } from '../dados';
+import { ADESIVOS, ARMAS, CANAIS, CLASSES, corrida, DANCAS, ELENCO, ESTAMPAS, FUNCOES, FUTURO, MAPAS, PECAS, PERFIS, BRILHOS, LAMINAS, TINTAS, TRAJES, type Arma } from '../dados';
+import type { Laminas } from '../cena/laminas';
+import type { Trajes } from '../cena/trajes';
 import type { Marca } from '../cena/arsenal';
 import type { Ponto } from '../cena/mapas';
 import type { Rolagem } from '../nucleo/rolagem';
@@ -96,4 +98,63 @@ export function chave() {
   if (aviso) ol.before(Object.assign(document.createElement('p'), { className: 'dica', textContent: aviso }));
   $('#chave-acoes').append(Object.assign(document.createElement('a'), { href: link, textContent: 'Pedir uma chave', className: 'botao', target: '_blank', rel: 'noopener' }));
   $('#som').before(Object.assign(document.createElement('a'), { href: '#chave', id: 'topo-chave', textContent: 'Pedir uma chave' })); $('#topo-chave').dataset.vai = 'chave'; document.body.classList.add('com-chave');
+}
+
+/* ------------------------------------------------------------------ trajes */
+const limpo = (h: string) => h.replace('<br>', '');
+export class FichaTraje {
+  private i = -1; private bts: HTMLButtonElement[]; private vagas: HTMLButtonElement[]; private veste = ''; private caixas = '';
+  constructor(rol: Rolagem, private som: Som, toca: (j: number) => void) {
+    const n = TRAJES.length; $('#traje-lista').innerHTML = TRAJES.map((t, i) => `<button type="button" aria-pressed="false">${i ? limpo(t.nome) : 'Original'}</button>`).join(''); this.bts = $$<HTMLButtonElement>('#traje-lista button');
+    this.bts.forEach((b, i) => b.addEventListener('click', () => rol.vai('trajes', (i + .36) / n, Math.abs(i - this.i) > 2)));
+    $('#traje-vagas').innerHTML = ELENCO.map((e, j) => `<button type="button" style="--j:${j}" aria-label="Trocar a roupa de ${e.nome}"><span>${e.nome}</span></button>`).join(''); this.vagas = $$<HTMLButtonElement>('#traje-vagas button');
+    this.vagas.forEach((b, j) => b.addEventListener('click', () => { toca(j); som.toca('abre', 1.15); }));
+  }
+  passo(i: number, cena: Trajes | null) {
+    if (i !== this.i) {
+      this.i = i; const t = TRAJES[i]; this.bts.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); this.som.toca('abre');
+      $('#traje-ficha').innerHTML = `<div class="troca"><span class="tipo">${t.tipo}</span></div><div class="troca troca-2"><h3 class="titulo">${t.nome}</h3></div><p class="fala troca troca-2">${t.texto}</p>${t.raridade ? `<dl class="numeros troca troca-3"><div><dt>Raridade</dt><dd>${t.raridade}</dd></div><div><dt>Sai em</dt><dd>${t.sai}</dd></div></dl>` : `<p class="dica troca troca-3">Toque em alguém para trocar só a roupa dele.</p>`}`;
+      if (document.body.classList.contains('sem-gl')) this.vagas.forEach((b, j) => { b.style.background = `url(${arq(`img/traje-${t.id}.webp`)}) ${j * 100 / 3}% 100% / 400% auto no-repeat`; });
+    }
+    if (!cena) return; const c = JSON.stringify(cena.caixas), v = cena.veste.join();
+    if (c !== this.caixas) { this.caixas = c; cena.caixas.forEach((r, j) => { this.vagas[j].style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; }); }
+    if (v !== this.veste) { this.veste = v; cena.veste.forEach((col, j) => { const n = ELENCO[j].nome; this.vagas[j].firstElementChild!.textContent = col === i ? n : `${n}, ${col ? limpo(TRAJES[col].nome) : 'original'}`; }); }
+  }
+}
+
+/* ------------------------------------------------------------------ lâminas */
+export class FichaLamina {
+  private i = -1; private bts: HTMLButtonElement[];
+  constructor(rol: Rolagem, private som: Som, cena: () => Laminas | null) {
+    const n = LAMINAS.length; $('#lamina-lista').innerHTML = LAMINAS.map(l => `<button type="button" aria-pressed="false">${l.nome}</button>`).join(''); this.bts = $$<HTMLButtonElement>('#lamina-lista button'); this.bts.forEach((b, i) => b.addEventListener('click', () => rol.vai('laminas', (i + .28) / n)));
+    const escolhas = (id: string, html: string, faz: (i: number) => void) => { const el = $(id); el.innerHTML = html; const b = $$<HTMLButtonElement>('button', el), marca = (k: number) => b.forEach((x, j) => x.setAttribute('aria-pressed', String(j === k))); b.forEach((x, k) => x.addEventListener('click', () => { marca(k); faz(k); som.toca('carta', 1.2); })); marca(0); };
+    escolhas('#lamina-tintas', TINTAS.map(([nome, c]) => `<button type="button" style="--c:${c || 'conic-gradient(#ff7762 0 50%, #55ecd4 0)'}" aria-label="${nome}" title="${nome}"></button>`).join(''), k => { const c = cena(); if (c) c.tinta = k; });
+    escolhas('#lamina-brilhos', BRILHOS.map(b => `<button type="button">${b}</button>`).join(''), k => { const c = cena(); if (c) c.brilho = k; });
+  }
+  passo(i: number) {
+    if (i === this.i) return; this.i = i; const l = LAMINAS[i]; this.bts.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); this.som.toca('carta', .8);
+    $('#lamina-ficha').innerHTML = `<div class="troca"><span class="tipo">Corpo a corpo</span></div><div class="troca troca-2"><h3 class="titulo">${l.nome}</h3></div><p class="fala troca troca-2">${l.texto}</p>`;
+  }
+}
+
+/* ------------------------------------------------------------------ detalhes */
+export function detalhes() {
+  let n = 0; const tira = (arte: string, i: number, cols: number, lins: number) => `background-image:url(${arq(`img/${arte}.webp`)});background-size:${cols * 100}% ${lins * 100}%;background-position:${(i % cols) * 100 / (cols - 1)}% ${Math.floor(i / cols) * 100 / (lins - 1)}%`;
+  $('#cartela').innerHTML = PECAS.map(g => `<section class="fileira"><h3>${g.nome}</h3><ul>${g.itens.map(t => `<li><i style="${tira('pecas', n++, 8, 4)}"></i><span>${t}</span></li>`).join('')}</ul></section>`).join('');
+  $('#armas-vestidas').innerHTML = ESTAMPAS.map(([id, nome, arma, h]) => `<figure><img src="${arq(`img/arma-${id}.webp`)}" alt="${arma} com a estampa ${nome}" width="1040" height="${h}" loading="lazy"><figcaption><b>${nome}</b>${arma}</figcaption></figure>`).join('');
+  $('#folha-adesivos').innerHTML = `<section><h3>Adesivos</h3><ul>${ADESIVOS.map((t, i) => `<li><i style="${tira('adesivos', i, 4, 3)}"></i><span>${t}</span></li>`).join('')}</ul></section><section class="dancas"><h3>Danças para o fim da partida</h3><ul>${DANCAS.map((t, i) => `<li><i style="${tira('adesivos', 8 + i, 4, 3)}"></i><span>${t}</span></li>`).join('')}</ul></section>`;
+}
+
+/* ------------------------------------------------------------------ discord */
+export class Mural {
+  private i = -1; private bts: HTMLButtonElement[];
+  constructor(rol: Rolagem, private som: Som) {
+    const { link } = CONFIG.alpha, n = CANAIS.length;
+    $('#discord-porta').innerHTML = link ? `<a class="botao" href="${link}" target="_blank" rel="noopener">Entrar no servidor</a>` : '<p class="dica">O convite aparece aqui quando a porta abrir.</p>';
+    $('#canais').innerHTML = CANAIS.map(c => `<button type="button" aria-pressed="false">${c.nome}</button>`).join(''); this.bts = $$<HTMLButtonElement>('#canais button'); this.bts.forEach((b, i) => b.addEventListener('click', () => rol.vai('discord', (i + .5) / n)));
+  }
+  passo(i: number) {
+    if (i === this.i) return; this.i = i; const c = CANAIS[i]; this.bts.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); this.som.toca('carta', 1.1);
+    $('#canal').innerHTML = `<div class="canal-topo troca"><h3>${c.nome}</h3><p>${c.para}</p></div><ul>${c.notas.map((m, k) => `<li class="recado" style="--k:${k};--g:${[-1.2, .9, -.6][k]}deg"><i style="background-image:url(${arq('img/rostos.webp')});background-position:${m.quem * 100 / 3}% ${m.cara * 100 / 3}%"></i><p><b>${ELENCO[m.quem].nome}</b>${m.texto}</p></li>`).join('')}</ul>`;
+  }
 }

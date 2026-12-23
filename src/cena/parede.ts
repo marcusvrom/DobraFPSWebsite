@@ -15,7 +15,11 @@ const FAIXAS: Faixa[] = [
   { id: 'arsenal', a: '#ff4f8b', b: '#d92c6b', estampa: 'raios' },
   { id: 'mapas', a: '#7fd3ea', b: '#33b4c9', estampa: 'ceu' },
   { id: 'modos', a: '#ff5f94', b: '#e63b78', estampa: 'pontos' },
+  { id: 'trajes', a: '#2d2670', b: '#1b1840', estampa: 'raios' },
+  { id: 'laminas', a: '#ffd23f', b: '#f7b21c', estampa: 'losangos' },
+  { id: 'detalhes', a: '#a78cff', b: '#7f62ea', estampa: 'pontos' },
   { id: 'futuro', a: '#fbf1dc', b: '#efe0c2', estampa: 'caderno' },
+  { id: 'discord', a: COR.violeta, b: '#4327b8', estampa: 'zigue' },
   { id: 'chave', a: '#22c2b6', b: '#ff6a2e', estampa: 'raios' },
 ];
 const N = FAIXAS.length, PAINEIS = 72, LARG = 2.5, Z = -9, ALTO = 21, FUROS = 16;

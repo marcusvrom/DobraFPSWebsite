@@ -1,7 +1,8 @@
 /** Único lugar para mudar links e versão. Botão sem endereço não aparece. */
 export const CONFIG = {
   /**
-   * Pedido de chave. link: convite do Discord que não expira. Vazio: some o botão do topo e o passo a passo do final.
+   * Discord e pedido de chave. link: convite que não expira e sem limite de usos.
+   * Vazio: a seção do Discord diz que o servidor está em montagem, e somem o botão do topo e o passo a passo do final.
    * aviso: frase curta acima dos passos, para quando a leva encher. Ex.: 'Leva cheia. Os próximos pedidos entram na espera.'
    */
   alpha: { link: '', aviso: '' },

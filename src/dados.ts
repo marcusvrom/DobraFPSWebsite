@@ -102,3 +102,44 @@ export const FUTURO = [
   { tipo: 'Eventos', nome: 'Modos por tempo limitado', texto: 'Tesouraria, Papelada, Overclock, Uma Chance e Caos Criativo, um de cada vez.', estado: 'Ideia' },
   { tipo: 'Votação', nome: 'O próximo cenário', texto: 'Konbini noturno, Sticker Park vertical ou Arcade 2005. Quem joga escolhe.', estado: 'Ideia' },
 ] as const;
+
+/* ------------------------------------------------------------------ cosméticos: Resources/Trajes/Catalogo.txt, Inventario.cs e Enfeites/Catalogo.txt */
+export interface Traje { id: string; nome: string; tipo: string; texto: string; raridade?: string; sai?: string; parede: [string, string]; /** fundo de cada painel do biombo */ painel: [string, string, string, string]; /** coluna em img/tramas, -1 sem trama */ trama: number }
+export const TRAJES: Traje[] = [
+  { id: 'original', nome: 'Vista-se <br>para a briga.', tipo: 'Uniforme original', texto: 'Traje, cabelo, lâmina e adesivo mudam só a aparência. Nenhum deles dá vantagem. O rival vê o que você escolheu.', parede: ['#2d2670', '#1b1840'], painel: ['#ff4f8b', '#ff9d2e', '#33dbcc', '#7a5cf0'], trama: -1 },
+  { id: 'jornal', nome: 'Edição <br>Extra', tipo: 'Coleção', texto: 'Notícia de primeira página, dobrada à mão. Vem com chapéu de jornal, câmera e credencial.', raridade: 'Rara', sai: 'Vitrine', parede: ['#e2483a', '#b92c26'], painel: ['#efe3ca', '#e4d5b6', '#efe3ca', '#e4d5b6'], trama: 0 },
+  { id: 'festival', nome: 'Noite de <br>Festival', tipo: 'Coleção', texto: 'Ondas, lanternas e uma raposa que não tira a máscara.', raridade: 'Épica', sai: 'Vitrine', parede: ['#ffb43a', '#ee8a1f'], painel: ['#3b2778', '#2c1c60', '#3b2778', '#2c1c60'], trama: 1 },
+  { id: 'correio', nome: 'Via <br>Aérea', tipo: 'Coleção', texto: 'Entrega urgente, sem escala. Asas de envelope, malote e um avião preso no cabelo.', raridade: 'Rara', sai: 'Passe', parede: ['#74c8f0', '#3b97d8'], painel: ['#fbf3e0', '#f0e3c6', '#fbf3e0', '#f0e3c6'], trama: 2 },
+  { id: 'mesa', nome: 'Corte <br>Neon', tipo: 'Coleção', texto: 'A mesa de corte acesa no escuro. Até o cabelo muda.', raridade: 'Lendária', sai: 'Vitrine', parede: ['#262048', '#120f24'], painel: ['#0f4a4c', '#0c3a42', '#4a1c4e', '#3a4a12'], trama: 3 },
+];
+
+export const LAMINAS = [
+  { id: 'Tesoura', nome: 'Tesoura', texto: 'A que vem com todo mundo. Duas lâminas, um parafuso e nenhuma paciência.', cor: '#ff753d' },
+  { id: 'Lua', nome: 'Lua', texto: 'Curva, com argola no cabo. Dá uma volta no dedo antes de parar na mão.', cor: '#ff7762' },
+  { id: 'Leque', nome: 'Leque', texto: 'Dois cabos articulados que escondem o fio. Abre com um estalo do pulso.', cor: '#55ecd4' },
+] as const;
+/** Figurino.cs, dyes e inks140 */
+export const TINTAS = [['Original', ''], ['Íris', '#bf6eff'], ['Chiclete', '#ff4796'], ['Solar', '#ffc238'], ['Limão', '#5eff8c'], ['Safira', '#63baff'], ['Tangerina', '#ff7329'], ['Baunilha', '#faf0bd']] as const;
+export const BRILHOS = ['Fosco', 'Chama', 'Estelar', 'Plasma'] as const;
+
+/** Ordem das miniaturas em img/pecas, 8 por linha. */
+export const PECAS = [
+  { nome: 'Cabelo', itens: ['Longo liso', 'Tranças', 'Ondas', 'Chanel torto', 'Coque bagunçado', 'Topete', 'Samurai', 'Espetado', 'Lobo', 'Twists'] },
+  { nome: 'Cabeça', itens: ['Boina', 'Laço grande', 'Orelhas de gato', 'Bandana', 'Coroa de dobradura', 'Chifres', 'Boné aba curva', 'Flor de papel', 'Auréola'] },
+  { nome: 'Rosto', itens: ['Óculos redondos', 'Óculos escuros', 'Máscara dobrada', 'Brincos', 'Tapa-olho', 'Curativo', 'Pirulito'] },
+] as const;
+export const ESTAMPAS = [['seigaiha', 'Escamas', 'Vinco', 458], ['recorte', 'Recorte', 'Picote', 347], ['manga', 'Mangá', 'Retícula', 512], ['xadrez', 'Xadrez', 'Prisma', 338]] as const;
+/** Ordem de img/adesivos, 4 por linha; a última linha são as danças. */
+export const ADESIVOS = ['Koi', 'Onigiri', 'Tsuru', 'Olho', 'Cereja', 'Chama', 'Fita', 'Brilho'] as const;
+export const DANCAS = ['Galinha', 'Cobra', 'Onda', 'Pião'] as const;
+
+/* ------------------------------------------------------------------ discord: canais previstos no ROADMAP do jogo (14.2) */
+/** quem: 0 Mica, 1 Ícaro, 2 Kira, 3 Nico. cara: 0 base, 1 foco, 2 feliz, 3 dor. */
+export const CANAIS: { nome: string; para: string; notas: { quem: number; cara: number; texto: string }[] }[] = [
+  { nome: 'avisos', para: 'Versão nova, o que mudou e quando tem partida marcada.', notas: [{ quem: 0, cara: 0, texto: 'Versão nova no ar. Atualize antes de entrar.' }, { quem: 3, cara: 2, texto: 'Mexeram na minha escopeta?' }, { quem: 0, cara: 1, texto: 'Leia o aviso, Nico.' }] },
+  { nome: 'achar time', para: 'Falta gente? Chame aqui e entre na sala de voz.', notas: [{ quem: 3, cara: 2, texto: 'Falta um para fechar cinco. Eu entro primeiro.' }, { quem: 1, cara: 0, texto: 'Eu seguro a porta. Quem fica no B?' }, { quem: 2, cara: 2, texto: 'Já estou no B.' }] },
+  { nome: 'problemas', para: 'Achou defeito? Conte onde foi e mande um vídeo, se tiver.', notas: [{ quem: 2, cara: 3, texto: 'Fiquei presa numa escada do Moinho.' }, { quem: 0, cara: 0, texto: 'Qual versão? Tem vídeo?' }, { quem: 2, cara: 1, texto: 'Tenho. É constrangedor.' }] },
+  { nome: 'sugestões', para: 'Ideias para armas, truques, mapas e modos.', notas: [{ quem: 1, cara: 0, texto: 'Um mapa com menos janelas.' }, { quem: 0, cara: 2, texto: 'Um mapa com mais janelas.' }, { quem: 3, cara: 2, texto: 'Um mapa sem paredes.' }] },
+  { nome: 'clipes', para: 'O lance que você precisa mostrar para alguém.', notas: [{ quem: 3, cara: 2, texto: 'Vale clipe em que eu caio?' }, { quem: 1, cara: 2, texto: 'Esses são os melhores.' }, { quem: 2, cara: 2, texto: 'Já mandei três.' }] },
+  { nome: 'ateliê', para: 'Suas combinações de traje, cabelo e lâmina.', notas: [{ quem: 2, cara: 2, texto: 'Orelha de gato combina com tudo.' }, { quem: 0, cara: 0, texto: 'Combina.' }, { quem: 1, cara: 3, texto: 'Vocês me convenceram a usar chifres.' }] },
+];

@@ -11,7 +11,7 @@ npm run preview  # serve o dist/ final
 
 ## Antes de divulgar
 
-Os links ficam em `src/config.ts`. O trailer também: vale um arquivo em `public/video/` ou o código de um vídeo do YouTube, que tem preferência. Enquanto `alpha.link` estiver vazio, o final mostra só "Alpha fechado, liberando chaves". Com o convite do Discord ali, aparecem o botão no topo e o passo a passo no final. Quando a leva encher, use `alpha.aviso`.
+Os links ficam em `src/config.ts`. O trailer também: vale um arquivo em `public/video/` ou o código de um vídeo do YouTube, que tem preferência. Enquanto `alpha.link` estiver vazio, o final mostra só "Alpha fechado, liberando chaves". A seção do Discord diz que o servidor está em montagem. Com o convite ali, aparecem "Entrar no servidor", o botão no topo e o passo a passo no final. Quando a leva encher, use `alpha.aviso`.
 A imagem das redes sociais aponta para o endereço do GitHub Pages. Com domínio próprio, gere com `SITE=https://seu.dominio/ npm run build`.
 
 ## Onde mexer
@@ -19,6 +19,7 @@ A imagem das redes sociais aponta para o endereço do GitHub Pages. Com domínio
 | Quero mudar | Arquivo |
 |---|---|
 | Números das armas, perfis, mapas, planos | `src/dados.ts` |
+| Trajes, lâminas, cores, acessórios, canais do Discord | `src/dados.ts` |
 | Textos das seções | `index.html` |
 | Links | `src/config.ts` |
 | Cores e estampas de cada capítulo | `FAIXAS` em `src/cena/parede.ts` |
@@ -44,14 +45,16 @@ tools/      gera public/ a partir do projeto do jogo
 
 **Sanfona refeita a cada quadro** a partir do centro da câmera, com 72 painéis fixos. O custo não cresce com o tamanho do site.
 
-**Adesivo em pós-processamento.** As armas são desenhadas num alvo à parte e o alfa é dilatado. Contorno correto em qualquer ângulo, por 25 leituras de textura por pixel, só com o arsenal na tela. Casca invertida seria mais barata, mas quebra em peças com quina viva.
+**Adesivo em pós-processamento.** As armas são desenhadas num alvo à parte e o alfa é dilatado. Contorno correto em qualquer ângulo, por 25 leituras de textura por pixel, só com o arsenal ou as lâminas na tela. Casca invertida seria mais barata, mas quebra em peças com quina viva.
+
+**Biombo dos trajes.** Cada painel soma o passo da rolagem com as voltas dadas por clique. A parte inteira diz a coleção e a fração diz o ângulo, então rolar e clicar nunca brigam. Os personagens são imagens, não modelos: 20 trajes em 1 MB, contra cerca de 20 MB de malha e textura.
 
 **Cor em espaço de tela.** `ColorManagement` desligado: é impressão chapada, e assim as cores batem com o CSS.
 
 ## Desempenho
 
 - Primeira tela: página, capa e textura do fundo. O resto chega depois, na ordem da tira.
-- Quatro mapas em 1,2 MB e 13 armas em 0,7 MB (quantização e meshopt).
+- Quatro mapas em 1,2 MB, 13 armas em 0,7 MB e três lâminas em 0,35 MB (quantização e meshopt).
 - Se o aparelho não acompanha 42 quadros por segundo, a resolução interna cai até 0,8. Sombras ficam desligadas em tela de toque.
 - O trailer (28 MB) só baixa depois do clique. Os outros vídeos só tocam dentro da tela. Som só baixa depois do clique no botão.
 - `prefers-reduced-motion`: sem inércia, sem voo na abertura, sem balanço. Sem WebGL 2, o conteúdo continua legível em cor chapada.
@@ -67,6 +70,8 @@ python tools/03_mapas.py <Simulador>/dados/mapa   # antes, no Simulador: dotnet 
 node tools/04_empacota.mjs
 python tools/05_trailer.py DOBRA-trailer-16x9-v2.mp4
 ```
+
+Cosméticos: `tools/retratos/zz_laminas.cs` entra em `testes/` do Simulador e grava as lâminas e os acessórios. `corpos.py` e `fotografa.py` refazem os trajes e as armas estampadas com a luz de `Anime.shader`. Depois, `python tools/06_cosmeticos.py ../DobraFPS <peças> <retratos>` e `node tools/04_empacota.mjs`.
 
 Os mapas saem do gerador real do jogo. Para o arquivo ficar leve, o `Obra.cs` copiado pelo Simulador foi alterado em três pontos: sem subdivisão (`grid`), sem chanfro em peças menores que 1,2 m e um terço das folhas das árvores.
 

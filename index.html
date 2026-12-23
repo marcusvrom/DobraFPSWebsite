@@ -106,6 +106,40 @@
         </ul>
       </section>
 
+      <section id="trajes" data-secao data-nome="Trajes" aria-labelledby="t-trajes">
+        <h2 id="t-trajes" class="so-leitor">Trajes</h2>
+        <div id="traje-ficha" aria-live="polite"></div>
+        <div id="traje-vagas" role="group" aria-label="Trocar a roupa de um personagem"></div>
+        <div id="traje-lista" role="group" aria-label="Escolher coleção"></div>
+      </section>
+
+      <section id="laminas" data-secao data-nome="Lâminas" aria-labelledby="t-laminas">
+        <h2 id="t-laminas" class="so-leitor">Lâminas do corpo a corpo</h2>
+        <div class="pega" id="laminas-pega" data-pega aria-hidden="true"></div>
+        <div id="lamina-lado">
+          <div id="lamina-ficha" aria-live="polite"></div>
+          <div id="lamina-mesa">
+            <div id="lamina-tintas" role="group" aria-label="Cor da lâmina"></div>
+            <div id="lamina-brilhos" role="group" aria-label="Acabamento da lâmina"></div>
+          </div>
+        </div>
+        <div id="lamina-lista" role="group" aria-label="Escolher lâmina"></div>
+      </section>
+
+      <section id="detalhes" data-secao data-nome="Detalhes" aria-labelledby="t-detalhes">
+        <div class="detalhes-a">
+          <h2 id="t-detalhes" class="titulo">Do cabelo<br>ao adesivo.</h2>
+          <p class="fala">Dez cabelos e dezesseis acessórios. Todos servem nos quatro personagens, em qualquer combinação.</p>
+        </div>
+        <div id="cartela"></div>
+        <div class="detalhes-b">
+          <h3 class="titulo">Arma também<br>se veste.</h3>
+          <p class="fala">Estampa, adesivo, pingente, cor do metal e o rastro do tiro. Cada arma guarda o seu.</p>
+        </div>
+        <div id="armas-vestidas"></div>
+        <div id="folha-adesivos"></div>
+      </section>
+
       <section id="futuro" data-secao data-nome="Em rascunho" aria-labelledby="t-futuro">
         <svg id="futuro-traco" aria-hidden="true" preserveAspectRatio="none"></svg>
         <div class="futuro-a">
@@ -113,6 +147,18 @@
           <p class="fala">O que está na mesa de desenho. Nada aqui tem data, e a borracha está sempre por perto.</p>
         </div>
         <ol id="futuro-lista"></ol>
+      </section>
+
+      <section id="discord" data-secao data-nome="Discord" aria-labelledby="t-discord">
+        <div class="discord-a">
+          <h2 id="t-discord" class="titulo">Fora da partida,<br>no Discord.</h2>
+          <p class="fala">O servidor do DOBRA está sendo montado. Lá você vai achar time, saber das versões novas, contar os defeitos que encontrar e ver as chaves do alpha saírem.</p>
+          <div id="discord-porta"></div>
+        </div>
+        <div id="mural">
+          <div id="canais" role="group" aria-label="Canais do servidor"></div>
+          <div id="canal" aria-live="polite"></div>
+        </div>
       </section>
 
       <section id="chave" data-secao data-nome="Alpha" aria-labelledby="t-chave">
