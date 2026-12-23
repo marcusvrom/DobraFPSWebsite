@@ -86,7 +86,7 @@ async function comeca() {
     })();
   } else { document.body.classList.add('sem-gl'); arruma(); }
   document.body.classList.remove('carregando');
-  if (rol.secoes.some(s => s.id === ancora)) rol.vai(ancora, 0, true);
+  if (rol.secoes.some(s => s.id === ancora)) rol.salta(ancora);
   let espera = 0; addEventListener('resize', () => { clearTimeout(espera); espera = window.setTimeout(arruma, 120); });
   if (new URLSearchParams(location.search).has('teste')) Object.assign(window, { __dobra: { rol, passo, vai: (id: string, p = 0) => { rol.vai(id, p, true); }, get palco() { return palco; } } });
   else requestAnimationFrame(t => { antes = t; quadro(t); });
