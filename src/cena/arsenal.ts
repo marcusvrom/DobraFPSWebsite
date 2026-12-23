@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { ARMAS, CLASSES } from '../dados';
-import { CAMADA_ADESIVO, modelo, naTela, type Cena, type Quadro } from '../nucleo/palco';
+import { CAMADA_ADESIVO, modelo, naTela, textura, type Cena, type Quadro } from '../nucleo/palco';
 import { calmo, elastica, entrada, saida, suave, trava, trecho } from '../nucleo/util';
 import type { Parede } from './parede';
 import { TINTA } from './tinta';
@@ -23,14 +23,14 @@ export class Arsenal implements Cena {
   gira(dx: number) { this.giroAlvo += dx; }
 
   async carrega() {
-    const cena = await modelo('armas'); cena.updateMatrixWorld(true); let mat: THREE.ShaderMaterial | undefined;
+    const [cena, papel] = await Promise.all([modelo('armas'), textura('armas')]); cena.updateMatrixWorld(true); const mat = tinta(papel);
     const nos = new Map<string, THREE.Object3D>(); for (const o of cena.children) nos.set(o.name, o);
     for (const a of ARMAS) {
       const g = new THREE.Group(), dentro = new THREE.Group(), pecas: Peca[] = []; g.add(dentro);
       const meus = [...nos].filter(([n]) => n.startsWith(a.id + '_') && !(a.mira && /_Mira[FT]$/.test(n))).map(([, o]) => o);
       if (a.mira) { const m = nos.get(a.mira)!.clone(); m.position.add(new THREE.Vector3(0, .0665, .045)); meus.push(m); }
       for (const o of meus) {
-        dentro.add(o); o.traverse(f => { if (!(f instanceof THREE.Mesh)) return; mat ??= tinta((f.material as THREE.MeshStandardMaterial).map!); f.material = mat; f.layers.set(CAMADA_ADESIVO); });
+        dentro.add(o); o.traverse(f => { if (!(f instanceof THREE.Mesh)) return; f.material = mat; f.layers.set(CAMADA_ADESIVO); });
         const r = RUMO.find(([x]) => x.test(o.name))?.[1] ?? [0, 0, 0]; pecas.push({ o, casa: o.position.clone(), rumo: new THREE.Vector3(...r), meio: new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), rotulo: ROTULO.find(([x]) => x.test(o.name))?.[1] });
       }
       const cx = new THREE.Box3().setFromObject(dentro), c = cx.getCenter(new THREE.Vector3()), t = cx.getSize(new THREE.Vector3()); dentro.position.copy(c).negate(); for (const p of pecas) p.meio.sub(c);
@@ -62,7 +62,7 @@ const v = new THREE.Vector3();
 
 /** Duas tintas e retícula na sombra, luz presa à câmera. */
 function tinta(mapa: THREE.Texture) {
-  mapa.colorSpace = THREE.NoColorSpace; mapa.minFilter = mapa.magFilter = THREE.NearestFilter; mapa.generateMipmaps = false;
+  mapa.flipY = false; mapa.needsUpdate = true; mapa.minFilter = mapa.magFilter = THREE.NearestFilter; mapa.generateMipmaps = false;
   return new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uArte: { value: mapa } },
     vertexShader: 'varying vec2 vU; varying vec3 vN, vV; void main(){ vU=uv; vec4 p=modelViewMatrix*vec4(position,1.); vN=normalMatrix*normal; vV=-p.xyz; gl_Position=projectionMatrix*p; }',
     fragmentShader: `varying vec2 vU; varying vec3 vN, vV; uniform sampler2D uArte; ${TINTA}

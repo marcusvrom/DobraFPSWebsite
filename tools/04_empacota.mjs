@@ -14,8 +14,10 @@ const grava = async (doc, nome) => {
 };
 
 const armas = await io.read('/tmp/armas.glb');
+// A paleta vai como imagem à parte (01_imagens.py): textura embutida vira blob:, que uma CSP restrita bloqueia.
+for (const t of armas.getRoot().listTextures()) t.dispose();
 for (const m of armas.getRoot().listMeshes()) for (const p of m.listPrimitives()) p.setAttribute('TEXCOORD_1', null);
-await armas.transform(dedup(), weld(), prune(), meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizeTexcoord: 14 }));
+await armas.transform(dedup(), weld(), prune({ keepAttributes: true }), meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizeTexcoord: 14 }));
 await grava(armas, 'armas');
 
 for (const nome of ['grafica', 'mare', 'moinho', 'lanternas']) {

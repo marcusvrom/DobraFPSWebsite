@@ -28,6 +28,9 @@ Image.open(f'{M}/Marca/Capa-DOBRA-v2-2520x2000.png').crop((0, 100, 2520, 1423)).
 for a, b in [('GraficaVista', 'grafica'), ('MareAltaVista', 'mare'), ('MoinhoVista', 'moinho'), ('LanternasVista', 'lanternas')]: webp(Image.open(f'{R}/{a}.png'), f'mapa-{b}', 78)
 webp(Image.open(f'{R}/Visual/Fibra.png').resize((512, 512), Image.LANCZOS).convert('L').convert('RGB'), 'fibra', 80)
 
+# paleta das armas: 256 px sem perda, cada cor é uma tinta
+Image.open(f'{R}/Armas3-0.png').convert('RGB').save(f'{S}/img/armas.webp', lossless=True)
+
 # folhas dos mapas: 16 camadas numa tira de 256 x 4096. R: tom, G: segunda tinta (o alfa do original).
 # Canal por canal: redimensionar com alfa zera a cor onde a folha é transparente.
 tira = Image.new('RGB', (256, 256 * 16))
