@@ -150,6 +150,7 @@ export class Mural {
   private i = -1; private bts: HTMLButtonElement[];
   constructor(rol: Rolagem, private som: Som) {
     const { link } = CONFIG.alpha, n = CANAIS.length;
+    if (link) $('#discord-fala').textContent = 'O servidor do DOBRA é aberto. Lá você acha time, fica sabendo das versões novas, conta os defeitos que encontrar e pede a sua chave do alpha.';
     $('#discord-porta').innerHTML = link ? `<a class="botao" href="${link}" target="_blank" rel="noopener">Entrar no servidor</a>` : '<p class="dica">O convite aparece aqui quando a porta abrir.</p>';
     $('#canais').innerHTML = CANAIS.map(c => `<button type="button" aria-pressed="false">${c.nome}</button>`).join(''); this.bts = $$<HTMLButtonElement>('#canais button'); this.bts.forEach((b, i) => b.addEventListener('click', () => rol.vai('discord', (i + .5) / n)));
   }
